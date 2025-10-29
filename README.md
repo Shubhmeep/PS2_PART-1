@@ -1,16 +1,39 @@
-# How to setup and run the Google Cloud Speech-to-Text (Part 4, Question 10 - Problem Set 1)
+# Text-to-Speech Examples (Azure, Google, Deepgram)
 
-1) Create & activate a virtual environment 
-2) Install dependencies in the requirements.txt
-3) Register for Google Cloud Speech-to-Text
+This repo contains simple Python scripts to synthesize speech from text using:
+- Google Cloud Text-to-Speech (`GOOGLE_text_to_speech.py`)
+- Azure Cognitive Services Speech (`AZURE_text_to_speech.py`)
+- Deepgram TTS (`DEEPGRAM_text_to_speech.py`)
 
-- In Google Cloud Console create a service account, enable the Speech-to-Text API, and download the JSON key.
-- Save the JSON as `gcp_key.json` or set `GOOGLE_APPLICATION_CREDENTIALS` to its path. (Professor, you can drop me an email (SS8179@RIT.EDU) and I can share MY GCP key if needed)
+Each script includes sample tweets in both unnormalized and normalized forms and writes audio files to output folders.
 
-4) You can also replace this with any of the provided audio samples:
-    - shubh.wav – Shubh’s fall break recording
-    - andrew.wav – Andrew’s fall break recording
-    - vivian.wav – Vivian’s fall break recording
-Each file contains a spoken fall break description used for WER evaluation. The recognized transcript (HYP) will be printed to the console after processing. 
+## Prerequisites
+- Python 3.10+ and `pip`
+- Provider credentials for the services you want to use
 
-5) RUN `speechToTxt.py` containes the main transcription logic.
+## Setup
+1) Create and activate a virtual environment
+   - PowerShell (Windows):
+     - `python -m venv .venv`
+     - `./.venv/Scripts/Activate.ps1`
+2) Install dependencies
+   - `pip install -r requirements.txt`
+3) Create a `.env` file in the project root with any of the following (as needed):
+   - Google TTS
+     - `GOOGLE_APPLICATION_CREDENTIALS=path\to\gcp_key.json` (service account JSON with Text-to-Speech enabled)
+   - Azure TTS
+     - `AZURE_TTS_KEY=your_azure_key`
+     - `AZURE_TTS_REGION=your_azure_region` (e.g., `eastus`)
+   - Deepgram TTS
+     - `DEEPGRAM_API=your_deepgram_api_key`
+
+
+## Folder Conventions (Unnormalized vs Normalized)
+- Unnormalized speech outputs
+  - Google: `googleTTSOutput/`
+  - Azure: `azureTTSOutput/`
+  - Deepgram: `deepgramTTSOutput/`
+- Normalized speech outputs
+  - Google: `Normalized_googleTTSOutput/`
+  - Azure: `Normalized_azureTTSOutput/`
+
